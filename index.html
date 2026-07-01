@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nigerian Regulatory Compliance Tracker</title>
+<meta name="description" content="A searchable dashboard tracking NDPR, CBN, NIMC, NCC, NAICOM, NERC, SEC and other Nigerian compliance frameworks — with an auto-generated, exportable compliance roadmap." />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-row">
+      <div class="brand" id="brand">
+        <span class="prompt">root@compliance:~$</span> NG-Compliance-Tracker<span class="cursor-blink"></span>
+      </div>
+      <nav class="nav-tabs">
+        <button class="nav-tab active" data-tab="dashboard">dashboard</button>
+        <button class="nav-tab" data-tab="roadmap">roadmap</button>
+      </nav>
+    </div>
+    <div class="search-row">
+      <div class="terminal-input">
+        <span class="prompt">grep -i</span>
+        <input type="text" id="search-input" placeholder="search regulations, issuing bodies, requirements…" autocomplete="off" />
+        <span class="result-count" id="result-count">0 results</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ DASHBOARD VIEW ============ -->
+  <main id="view-dashboard" class="page">
+    <div>
+      <button class="filters-toggle" id="filters-toggle">☰ Filters</button>
+      <aside class="filters" id="filters"></aside>
+    </div>
+    <section class="grid" id="reg-grid"></section>
+  </main>
+
+  <!-- ============ DETAIL VIEW ============ -->
+  <div id="view-detail" class="hidden"></div>
+
+  <!-- ============ ROADMAP VIEW ============ -->
+  <div id="view-roadmap" class="hidden"></div>
+
+  <footer class="site-footer">
+    Built for GRC professionals · data is illustrative starter content, always verify against primary regulator sources · v1.0
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- jsPDF for client-side PDF export (no server needed, GitHub Pages compatible) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/pdf.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
